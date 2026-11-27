@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Global - منصة الدعوات والمكافآت</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 20px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .header { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 20px; }
+    .badge { display: inline-block; background: #1d4ed8; color: #eff6ff; padding: 4px 12px; border-radius: 999px; font-size: 13px; margin-bottom: 10px; }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    .subtitle { color: #94a3b8; font-size: 15px; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .card h2 { font-size: 18px; margin-bottom: 12px; color: #38bdf8; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    .step { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; }
+    .step span { display: inline-block; width: 26px; height: 26px; line-height: 26px; text-align: center; background: #2563eb; color: #fff; border-radius: 50%; font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+    .referral-box { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    input { flex: 1; min-width: 220px; background: #0f172a; color: #e2e8f0; border: 1px solid #475569; border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .msg { margin-top: 10px; font-size: 13px; color: #4ade80; min-height: 20px; }
+    .footer { text-align: center; color: #64748b; font-size: 13px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">VIP GLOBAL</div>
+      <h1>برنامج مكافآت رابط الدعوة</h1>
+      <p class="subtitle">شارك رابط الدعوة الخاص بك مع أصدقائك واحصل على مكافآت فورية عند انضمامهم</p>
+    </div>
+
+    <div class="card">
+      <h2>رابط الدعوة الخاص بك</h2>
+      <p class="subtitle">انسخ الرابط التالي وأرسله لمن ترغب بدعوته إلى المنصة:</p>
+      <div class="referral-box">
+        <input id="refLink" type="text" readonly value="https://mahmoudalhussein2006.github.io/vip_global/?ref=VIP100" />
+        <button id="copyBtn" type="button">نسخ الرابط</button>
+      </div>
+      <div id="copyMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>كيف تعمل المكافأة؟</h2>
+      <div class="steps">
+        <div class="step">
+          <span>1</span>
+          <h3>انسخ الرابط</h3>
+          <p class="subtitle">انسخ رابط الدعوة المخصص لك بضغطة واحدة.</p>
+        </div>
+        <div class="step">
+          <span>2</span>
+          <h3>أرسله لصديق</h3>
+          <p class="subtitle">شارك الرابط عبر الرسائل أو منصات التواصل.</p>
+        </div>
+        <div class="step">
+          <span>3</span>
+          <h3>احصل على المكافأة</h3>
+          <p class="subtitle">تُسجَّل الدعوة وتُحتسب المكافأة وفق شروط المنصة.</p>
+        </div>
+      </div>
+    </div>
+        <div class="footer">
+      منصة VIP Global — جميع الحقوق محفوظة
+    </div>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById("copyBtn");
+    const refLink = document.getElementById("refLink");
+    const copyMsg = document.getElementById("copyMsg");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(refLink.value);
+        copyMsg.textContent = "تم نسخ رابط الدعوة بنجاح!";
+      } catch (e) {
+        refLink.select();
+        document.execCommand("copy");
+        copyMsg.textContent = "تم تحديد ونسخ الرابط.";
+      }
+    });
+  </script>
+</body>
+</html>
